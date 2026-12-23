@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: cloudops-lab
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/Lilace121/cloudops-gitops.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: cloudops-lab
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+    - group: ""
+      kind: Service
