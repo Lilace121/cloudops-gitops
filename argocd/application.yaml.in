@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudops-demo-lab
+  namespace: argocd
+spec:
+  project: cloudops-lab
+  source:
+    repoURL: https://github.com/Lilace121/cloudops-gitops.git
+    targetRevision: "<reviewed-git-commit>"
+    path: overlays/cloudops-lab
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudops-lab
