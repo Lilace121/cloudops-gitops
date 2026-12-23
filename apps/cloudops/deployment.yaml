@@ -13,10 +13,10 @@ spec:
         app: cloudops-demo
     spec:
       imagePullSecrets:
-        - name: aliyun-acr-secret
+        - name: ghcr-pull-secret
       containers:
         - name: cloudops-demo
-          image: crpi-38urml8fe00gm6pl.cn-shenzhen.personal.cr.aliyuncs.com/cloudopsczq/cloudops-demo:39
+          image: ghcr.io/lilace121/cloudops-demo@sha256:dd6d5f93f8b08c7419580c5f8148c62cc2cf26dac6bc12ee131a6742fe84f938
           imagePullPolicy: Always
           ports:
             - containerPort: 8081
